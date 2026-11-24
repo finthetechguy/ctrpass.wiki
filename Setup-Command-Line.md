@@ -1,6 +1,6 @@
 # First exchange from the command line
 
-These examples use `wlan1` as the adapter and `aes_keys.txt` as the key file. Replace both with your own.
+These examples use `wlan1` as the adapter and `<keys>` as the key file. Replace both with your own.
 
 ## Where data is kept
 
@@ -37,7 +37,7 @@ sudo ctrpass --store /var/lib/ctrpass store list
 ## 3. Exchange
 
 ```sh
-sudo ctrpass --store /var/lib/ctrpass --keys aes_keys.txt exchange -i wlan1
+sudo ctrpass --store /var/lib/ctrpass --keys <keys> exchange -i wlan1
 ```
 
 This runs until you press Ctrl+C, then prints how many passes and exchanges it made. Received messages go into the store's inbox.
