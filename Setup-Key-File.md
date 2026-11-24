@@ -104,4 +104,4 @@ The file is written so only your user can read it. Keep it private as it holds y
 - **Command line:** pass `--keys PATH`, or set `CTRPASS_KEYS=PATH`.
 - **Desktop app:** choose the file in **Preferences -> Keys -> Key file**. The row then shows how many games it has signing keys for.
 
-Next: [[Building and installing|Setup-Installing]]
+Next: [[First exchange with the desktop app|Setup-Desktop-App]] or [[First exchange from the command line|Setup-Command-Line]]

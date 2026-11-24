@@ -29,8 +29,8 @@ A good concept could be setting up a small Linux computer in a shop, especially 
 
 1. [[Overview and requirements|Setup-Overview]]
 2. [[Choosing a Wi-Fi adapter|Setup-Wireless-Adapter]]
-3. [[Making the key file|Setup-Key-File]]
-4. [[Building and installing|Setup-Installing]]
+3. [[Building and installing|Setup-Installing]]
+4. [[Making the key file|Setup-Key-File]]
 5. [[First exchange with the desktop app|Setup-Desktop-App]]
 6. [[First exchange from the command line|Setup-Command-Line]]
 7. [[Messages, games and emulators|Setup-Messages-and-Emulators]]

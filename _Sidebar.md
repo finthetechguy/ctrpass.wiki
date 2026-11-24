@@ -3,8 +3,8 @@
 **How to set up**
 - [[Overview and requirements|Setup-Overview]]
 - [[Choosing a Wi-Fi adapter|Setup-Wireless-Adapter]]
-- [[Making the key file|Setup-Key-File]]
 - [[Building and installing|Setup-Installing]]
+- [[Making the key file|Setup-Key-File]]
 - [[Desktop app|Setup-Desktop-App]]
 - [[Command line|Setup-Command-Line]]
 - [[Messages and emulators|Setup-Messages-and-Emulators]]

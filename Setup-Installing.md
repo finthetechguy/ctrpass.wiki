@@ -75,4 +75,4 @@ sudo ctrpass scan -i wlan1
 
 Replace `wlan1` with your adapter's interface. With a 3DS nearby and StreetPass on, the scan prints one JSON line per console it hears.
 
-Next: [[First exchange with the desktop app|Setup-Desktop-App]] or [[First exchange from the command line|Setup-Command-Line]]
+Next: [[Building and installing|Setup-Installing]]
