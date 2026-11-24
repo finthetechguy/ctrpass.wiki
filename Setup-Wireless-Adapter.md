@@ -27,6 +27,9 @@ Look for:
 - `monitor` in the supported interface modes. Without it, ctrpass cannot be used with this card.
 - `Device supports active monitor (which will ACK incoming frames)`. Cards with this line can use the **Standard** mode (the `active` radio mode) on every channel.
 
+> [!IMPORTANT]  
+> Some adapters, such as certain Realtek adapters, do not succeed in exchanges in mixed-mode in newer kernels, try downgrading/using an LTS kernel if you encounter problems.
+
 ## Radio modes
 
 ctrpass sets the card up in one of two ways:
