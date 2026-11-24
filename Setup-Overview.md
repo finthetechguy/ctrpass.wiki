@@ -2,23 +2,6 @@
 
 This section takes you from nothing to a working exchange with a 3DS. Expect it to take an hour or so the first time, most of it spent dumping files from your console.
 
-## The steps
-
-```mermaid
-flowchart TD
-    A[Get a Wi-Fi adapter with<br/>monitor mode and injection] --> D
-    B[Dump keys and files<br/>from your own 3DS] --> C[Make the key file<br/>with ctrpass keys]
-    C --> D[Build and install ctrpass]
-    D --> E{Which user interface?}
-    E -->|Desktop app| F[Set key file and card<br/>in Preferences]
-    E -->|Command line| G[Turn on receiving<br/>for a game]
-    F --> H[Start StreetPass]
-    G --> I[ctrpass exchange]
-    H --> J[Messages arrive in the inbox]
-    I --> J
-    J --> K[Optional: copy the inbox<br/>to an emulator]
-```
-
 ## What you need
 
 ### Hardware
