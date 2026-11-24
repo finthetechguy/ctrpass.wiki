@@ -15,11 +15,11 @@ List your wireless interfaces:
 iw dev
 ```
 
-Then check what the card supports. Replace `wlan1` with your interface from the command above.
+Then check what the card supports. Replace `phy0` with your phy# interface from the command above.
 
 ```sh
-iw phy wlan1 info | grep -A12 "Supported interface modes"
-iw phy wlan1 info | grep -i "active monitor"
+iw phy phy0 info | grep -A12 "Supported interface modes"
+iw phy phy0 info | grep -i "active monitor"
 ```
 
 Look for:
