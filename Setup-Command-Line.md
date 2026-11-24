@@ -8,6 +8,7 @@ These examples use `wlan1` as the adapter and `aes_keys.txt` as the key file. Re
 | --- | --- | --- | --- |
 | Key file | `--keys` | `CTRPASS_KEYS` | none for most commands; `~/.config/ctrpass/keys` for `ctrpass keys` |
 | Message store | `--store` | `CTRPASS_STORE` | `$XDG_DATA_HOME/ctrpass`, usually `~/.local/share/ctrpass` |
+| Game plugins | | `CTRPASS_PLUGINS` | `$XDG_DATA_HOME/ctrpass/titles`, usually `~/.local/share/ctrpass/titles` |
 
 Radio commands run with `sudo`, and under `sudo` the default store would be root's. Pass `--store` to keep one store for every command. The examples use `/var/lib/ctrpass`.
 
@@ -65,8 +66,8 @@ sudo ctrpass --store /var/lib/ctrpass store rotate
 | --- | --- |
 | `ctrpass info FILE` | Print a message, envelope or exchange object as JSON. Checks signatures when keys are given. |
 | `ctrpass decode CAPTURE.pcap` | Print the StreetPass frames in a packet capture as JSON, decrypting links when keys are given. |
-| `ctrpass plaza build` / `plaza show` | Build or read Mii Plaza messages. |
-| `ctrpass title list` / `show` / `build` | Read and build messages for any game ctrpass knows the fields of. |
+| `ctrpass title list` / `show` / `build` | Read and build messages for any game with a plugin, such as Mii Plaza. |
+| `ctrpass plugins list` / `check FILE` | List game plugins and plugin errors, or try a plugin file. See [[Plugins]]. |
 | `ctrpass store add` / `remove` / `identity` | Manage messages and the identity the store presents. |
 | `ctrpass import FROM` | Copy messages and signing keys in from a CEC save image, CEC folder or message file. |
 | `ctrpass export [DEST]` | Copy the inbox to an emulator's StreetPass folder. |

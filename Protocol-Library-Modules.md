@@ -26,9 +26,11 @@ flowchart TB
     store --> identity["identity: seed to MAC and Mii identity"]
     export["export: import and delivery"] --> store
     export --> container
-    title["title: editable title bodies"] --> plaza["plaza: Mii Plaza body"]
-    plaza --> mii["mii: record and wrap"]
-    plaza --> icon["cec::icon"]
+    title["title: fields, Mii slots, signing"] --> plugin["plugin: registry and loading"]
+    plugin --> layout["plugin::layout: layout files"]
+    plugin --> wasm["plugin::wasm: WebAssembly modules"]
+    title --> mii["mii: record and wrap"]
+    layout --> icon["cec::icon"]
     title --> container
     ie --> frame["wifi::frame"]
     ccmp --> frame
@@ -65,8 +67,10 @@ flowchart TB
 | `export` | Reads save images, folders and message files; delivers into CEC folders | [Import and Export](Protocol-Library-Export) |
 | `keys` | Key file parsing, key scrambler, HMAC key search | [Keys](Protocol-Keys) |
 | `mii` | Mii record fields, validation, CRC, AES-CCM wrap | [Mii Records](Protocol-Mii-Records) |
-| `plaza` | Mii Plaza body fields | [Mii Plaza Messages](Protocol-Mii-Plaza) |
-| `title` | Field descriptions for editable titles; builds signed messages | [Mii Plaza Messages](Protocol-Mii-Plaza) |
+| `title` | Fields, value checks and Mii slots of editable titles; builds signed messages | [Plugins](Plugins) |
+| `plugin` | Plugin registry: built-in plugins, then the plugin folder; manifests and fields | [Plugins](Plugins) |
+| `plugin::layout` | Layout files: placed fields, fill, create values, checks, computed values | [Plugins](Plugins), [Mii Plaza Messages](Protocol-Mii-Plaza) |
+| `plugin::wasm` | WebAssembly modules run with wasmi, a fresh sandbox per call | [Plugins](Plugins) |
 | `games` | Names of known StreetPass titles | |
 | `sim` | Simulated console, internal to the crate | [Simulated Console](Protocol-Library-Simulation) |
 
@@ -99,6 +103,27 @@ flowchart LR
 ### Events
 
 `Link` reports what happened as events: `Engaged`, `Declined`, `LinkUp`, `Abandoned` with a reason, `Finished`, and `Session` notes for resends, give-ups, refused objects and repeats.
+
+### Titles and plugins
+
+The library has no code for any one game's body. `title::Title` holds a plugin's manifest and fields, and the engine behind them: a layout or a module. Each call goes through `Title`, which:
+
+1. checks values against the fields before the engine sees them;
+2. passes Mii fields to no engine, and decrypts, edits, validates and protects Mii records itself;
+3. checks the body the engine returns is between 1 and `0x18000` bytes;
+4. turns values the engine reads back that break the field rules into problems.
+
+```mermaid
+flowchart LR
+    front["CLI, Python module"] --> title["title::Title"]
+    title -->|"plain values"| engine{"Engine"}
+    engine --> layout["Layout file"]
+    engine --> wasm["Module in wasmi"]
+    title -->|"Mii values"| mii["mii: unwrap, edit, validate, wrap"]
+    title --> sign["title::message: sign with the title key"]
+```
+
+The registry loads once per process, on first use. Built-in plugins are compiled into the crate as layout text.
 
 ### Errors
 

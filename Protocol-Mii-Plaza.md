@@ -1,10 +1,10 @@
 # Mii Plaza Messages
 
-StreetPass Mii Plaza is title `00020800`. Its message body describes the sender: their Mii, a greeting, their profile, the software they are showing, and the people they met recently. This page gives the body layout as ctrpass reads and edits it. Bytes not listed are kept unchanged when ctrpass edits a body.
+StreetPass Mii Plaza is title `00020800`. Its message body describes the sender: their Mii, a greeting, their profile, the software they are showing, and the people they met recently. This page gives the body layout. ctrpass reads and edits it through its built-in Mii Plaza [plugin](Plugins), a layout file. Bytes no field covers are kept unchanged when ctrpass edits a body.
 
 All integers are little-endian. Text is UTF-16LE, zero-terminated inside its slot.
 
-Implemented in: `plaza`, `plaza::title`, `title`.
+Implemented in: the built-in layout file `crates/ctrpass/titles/mii-plaza.toml`, read by `plugin::layout`; Mii handling in `title`.
 
 ## Message settings
 
@@ -14,7 +14,7 @@ Implemented in: `plaza`, `plaza::title`, `title`.
 | Send mode | 0: the Plaza sends and receives in the same exchange |
 | Container flags | 3 |
 | Body size | `0x7280` bytes |
-| Older body size | `0x60f0` bytes, from the original release; ctrpass does not read it |
+| Older body size | `0x60f0` bytes, from the original release; the plugin does not read it |
 | Info text on new messages | "A visitor arrived" |
 
 ## Body layout
@@ -83,7 +83,7 @@ Hats 69, 75, 168 and 169 are reset to none by a receiving Plaza.
 
 ### History
 
-Each history entry is 10 bytes: a 4-byte Mii ID and a 6-byte MAC. An entry with Mii ID 0 is empty. The 16 recent entries also have a name and creator name in the two parallel arrays, `0x22` bytes per entry. The 32 older entries have no names. Recent entries are most recent first.
+ctrpass keeps the history unchanged and does not show it. Each history entry is 10 bytes: a 4-byte Mii ID and a 6-byte MAC. An entry with Mii ID 0 is empty. The 16 recent entries also have a name and creator name in the two parallel arrays, `0x22` bytes per entry. The 32 older entries have no names. Recent entries are most recent first.
 
 ### Presence word
 
@@ -95,14 +95,14 @@ The current Plaza writes `0x100`. The original release wrote 1.
 |---|---|
 | Featured title ID | 0 and `ffffffffffffffff` are refused |
 | Icon kind | Above 2 is refused |
-| Mii box | Missing magic means no Mii |
+| Mii box | Missing magic means no Mii; reported as "the body holds no Mii" |
 | Profile fields, speech bubble | Above the largest values in the table; bubble at most 5 |
 | Hat | 69, 75, 168, 169 are reset to none |
 | Mii | Any issue listed on [Mii Records](Protocol-Mii-Records) |
 
 ## New bodies
 
-A new body made by ctrpass:
+A new body made by ctrpass, from the plugin's `fill` and `create` entries:
 
 1. starts as `0x7280` zero bytes;
 2. writes the Mii box header (`CFPB`, 1 at `+0x04`, 1 at `+0x14`);
@@ -117,7 +117,7 @@ The new body is then signed into a container with the title's signing key. The c
 
 ## Editing through title fields
 
-The library describes each title it can build as a list of fields. A front end can build a form or a command line from the list without code of its own for the title. Each field has a key, a label, a kind and limits:
+Each title ctrpass can build is described by a [plugin](Plugins) as a list of fields. A front end can build a form or a command line from the list without code of its own for the title. Each field has a key, a label, a kind and limits:
 
 | Kind | Value form |
 |---|---|
@@ -125,6 +125,7 @@ The library describes each title it can build as a list of fields. A front end c
 | Number | Whole number in a range, optionally with excluded values, shown in decimal or hex |
 | Image | Square image of a given size, as hex of its tiled RGB565 bytes |
 | Bytes | Exactly `len` bytes, as hex |
+| Mii | A `0x60` byte Mii record, as hex; ctrpass decrypts and protects it |
 
 The Mii Plaza fields:
 
@@ -145,9 +146,12 @@ The Mii Plaza fields:
 | `long` | Text | 127 units, every language |
 | `icon` | Image | 48 × 48; also scaled to 24 × 24 for the small icon unless `small_icon` is given |
 | `small_icon` | Image | 24 × 24 |
-| `mii` | Bytes | `0x60`, a Mii record to start from |
+| `mii` | Mii | `0x60`, a Mii record to start from; a `0x5c` byte stored record is also taken |
 | `mii_id` | Number, hex | 32 bits |
 | `creator_mac` | Bytes | 6 |
 | `address`, `region_lockout`, `presence` | Number, hex | 32 bits |
+| `icon_kind` | Number | 0-2 |
 
-Writing a body changes only the fields given. Reading or changing the Mii needs the slot `0x31` key (see [Keys](Protocol-Keys)).
+Writing a body changes only the fields given. Every change to an icon zeroes the icon link. Reading or changing the Mii needs the slot `0x31` key (see [Keys](Protocol-Keys)).
+
+A [plugin file](Plugins) for title `00020800` in the plugin folder replaces the built-in one.

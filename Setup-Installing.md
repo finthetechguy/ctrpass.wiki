@@ -8,7 +8,7 @@
 | Debian/Ubuntu | `sudo apt install cargo iw iproute2 python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 policykit-1` then `pip install maturin` in a virtual environment |
 | Fedora | `sudo dnf install cargo iw iproute python3-gobject gtk4 libadwaita polkit maturin` |
 
-The GTK, libadwaita, PyGObject and polkit packages are only needed for the desktop app. Check that your distro's Rust is 1.85 or newer with `rustc --version`. If it is older, install Rust with [rustup](https://rustup.rs).
+The GTK, libadwaita, PyGObject and polkit packages are only needed for the desktop app. Check that your distro's Rust is 1.86 or newer with `rustc --version`. If it is older, install Rust with [rustup](https://rustup.rs).
 
 ## 2. Get the source and build
 

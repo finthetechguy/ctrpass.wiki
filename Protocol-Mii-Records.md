@@ -114,7 +114,7 @@ Mii IDs made by a console have `0x9` in the high nibble of byte `0x0c`. ctrpass 
 
 ### Before sending
 
-A sender clears the favourite bit, zeroes the padding at `0x5c` and recomputes the CRC. ctrpass does this every time it puts a Mii into a Plaza body, then refuses the Mii if any issue above remains.
+A sender clears the favourite bit, zeroes the padding at `0x5c` and recomputes the CRC. ctrpass does this every time it puts a Mii into a message body, for any game whose plugin has a Mii field, then refuses the Mii if any issue above remains.
 
 ## Encryption
 

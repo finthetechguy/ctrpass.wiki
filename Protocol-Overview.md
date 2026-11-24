@@ -91,7 +91,7 @@ From the bottom up:
 | Exchange | Typed objects traded in turn: session open, capabilities, services, console ID, offer, verdict, message list, then envelopes. | [Exchange Flow](Protocol-Exchange-Flow), [Exchange Objects](Protocol-Exchange-Objects) |
 | CEC messages | Envelopes of signed containers, one envelope per title. | [CEC Messages](Protocol-CEC-Messages) |
 | Message boxes | How a console keeps messages on disk. | [CEC Message Boxes](Protocol-CEC-Message-Boxes) |
-| Game content | The body of a container. ctrpass reads and builds Mii Plaza bodies, which hold an encrypted Mii record. | [Mii Plaza Messages](Protocol-Mii-Plaza), [Mii Records](Protocol-Mii-Records) |
+| Game content | The body of a container. Its format belongs to the game. ctrpass reads and builds bodies through game [plugins](Plugins), such as the built-in Mii Plaza one, whose body holds an encrypted Mii record. | [Mii Plaza Messages](Protocol-Mii-Plaza), [Mii Records](Protocol-Mii-Records), [Plugins](Plugins) |
 
 Keys used at each layer are listed on [Keys](Protocol-Keys).
 

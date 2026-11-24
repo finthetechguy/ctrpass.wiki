@@ -29,6 +29,9 @@
 | `... is in mixed mode, so only channel 1 is used` | Not an error. The card does not support active monitor mode. |
 | App: **The key file has no key for this game** | Add the game's signing key with `ctrpass keys --titles`. |
 | App: **Close *emulator* first** | Close the emulator before copying the inbox to it. |
+| `no title "..."; see title list` | No plugin for that game is loaded. Check the name or title ID with `ctrpass title list`, and plugin errors with `ctrpass plugins list`. |
+| `... would not keep this message: ...` | A value is outside what the game accepts. The message lists each problem. |
+| App: **Plugin Errors** on the Games page | A plugin file failed to load. Fix or remove the file, or try it with `ctrpass plugins check FILE`. See [[Plugins]]. |
 | App: **No emulator found** | No supported emulator data folder was found. Use `ctrpass export DEST` with the folder. |
 
 ## My Wi-Fi stopped working

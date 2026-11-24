@@ -10,6 +10,9 @@
 - [[Messages and emulators|Setup-Messages-and-Emulators]]
 - [[Troubleshooting|Setup-Troubleshooting]]
 
+**Plugins**
+- [[Adding games with plugins|Plugins]]
+
 **Protocol**
 - [[Overview|Protocol-Overview]]
 - [[Discovery|Protocol-Discovery]]

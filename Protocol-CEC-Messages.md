@@ -74,7 +74,7 @@ The service record in type 1 is what a console advertises for that title while i
 
 ### Body
 
-The body format belongs to the game. ctrpass reads and builds Mii Plaza bodies (see [Mii Plaza Messages](Protocol-Mii-Plaza)). Other titles' bodies are carried unchanged.
+The body format belongs to the game. ctrpass reads and builds the bodies of games it has a [plugin](Plugins) for, such as Mii Plaza (see [Mii Plaza Messages](Protocol-Mii-Plaza)). Other titles' bodies are carried unchanged.
 
 ### Trailer and signature
 

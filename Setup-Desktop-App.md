@@ -20,6 +20,8 @@ Open the main menu and choose **Preferences**.
 
 A console only exchanges messages for games both sides have set up. On the **Games** page, choose **Add Game...** and add each game you want to receive messages for, such as StreetPass Mii Plaza. Make sure the game is set to receive. Only games set to receive get new messages.
 
+Games that ctrpass can read and build messages for show **Built-in** or **Plugin** next to them. Messages for other games are still exchanged, but can't be opened in the editor. To add an editor for another game, see [[Plugins]]. Plugins that failed to load are listed under **Plugin Errors** with the reason.
+
 To also send something, add a message to the game's outbox on the **Messages** page. See [[Messages, games and emulators|Setup-Messages-and-Emulators]].
 
 ## 3. Start StreetPass

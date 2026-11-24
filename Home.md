@@ -6,7 +6,7 @@ ctrpass has four parts:
 
 | Part | What it is |
 | --- | --- |
-| `ctrpass` library | Rust crate that implements the StreetPass protocol, message formats and the message store. It has no Linux specific code of its own outside the radio backend. |
+| `ctrpass` library | Rust crate that implements the StreetPass protocol, message formats, game plugins and the message store. It has no Linux specific code of its own outside the radio backend. |
 | `ctrpass` command | Linux command-line tool for scanning, exchanging, building messages, importing and exporting. |
 | Python module | Bindings to the library, used by the desktop app. |
 | Desktop app | GTK 4 and libadwaita app. Runs as your user and starts `ctrpass serve` through polkit when it requires the radio. |
@@ -35,6 +35,10 @@ A good concept could be setting up a small Linux computer in a shop, especially 
 6. [[First exchange from the command line|Setup-Command-Line]]
 7. [[Messages, games and emulators|Setup-Messages-and-Emulators]]
 8. [[Troubleshooting|Setup-Troubleshooting]]
+
+### Plugins
+
+ctrpass reads and builds a game's messages through a plugin that describes the game's message body. Mii Plaza is built in. See [[Adding games with plugins|Plugins]] to add other games or write a plugin.
 
 ### Protocol
 

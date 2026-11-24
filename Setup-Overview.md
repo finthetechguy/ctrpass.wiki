@@ -12,7 +12,7 @@ This section takes you from nothing to a working exchange with a 3DS. Expect it 
 
 ### Software
 
-- Rust 1.85 or newer.
+- Rust 1.86 or newer.
 - `iw` and `ip` (iproute2).
 - For the desktop app: Python 3.10 or newer, GTK 4, libadwaita 1.7 or newer, PyGObject 3.48 or newer, polkit, and maturin to build the Python module.
 
