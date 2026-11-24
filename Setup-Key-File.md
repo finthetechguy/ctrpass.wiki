@@ -89,7 +89,7 @@ Copy the files to your computer, preferably to the same directory, they can be s
 ```sh
 mkdir -p ~/.config/ctrpass
 cp aes_keys.txt ~/.config/ctrpass/keys
-cp 00000000 cec-save.bin
+cp partitionA.bin cec-save.bin
 ctrpass --keys ~/.config/ctrpass/keys keys --module code.bin --titles cec-save.bin
 ```
 
